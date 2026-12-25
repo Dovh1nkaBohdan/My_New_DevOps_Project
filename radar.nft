@@ -1,0 +1,6 @@
+table inet radar {
+  chain input {
+    type filter hook input priority -10; policy accept;
+    tcp flags & (fin|syn|rst|ack) == syn limit rate 200/second burst 500 packets log prefix "RADAR "
+  }
+}
